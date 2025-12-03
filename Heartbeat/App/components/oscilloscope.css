@@ -1,0 +1,9 @@
+/* Color Branding */
+/* Media rules */
+.oscilloscope .oscilloscope-canvas {
+  width: 100%;
+  height: 75px;
+  margin-top: 30px;
+  border-radius: 30px;
+  border: thin solid #7a2a45;
+}

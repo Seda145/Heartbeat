@@ -1,0 +1,209 @@
+@import 'var.less';
+@import 'playlist-page-var.less';
+@import 'page-injector-var.less';
+
+
+.playlist-page {
+    display: flex;
+    flex: 1;
+    user-select: none;
+    z-index: 1;
+
+    .playlist-page-content {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+    
+        .playlist-page-content-wrap {
+            display: flex;
+            flex-direction: row;
+            flex: 1;
+            position: relative;
+            // I'm just stopping the height there. There's nothing to fill by the UI.
+            // By design the "page" takes all available height, putting the footer at the bottom of the window.
+            // So, Anything larger than the following value is just empty space instead of an attempt to fill it.
+            max-height: 900px;
+
+            .playlist-now-playing-wrap {
+                position: relative;
+                display: flex;    
+                flex: 1;
+
+                .playlist-page-background {
+                    position: absolute;
+                    left: 0;
+                    top: 0;
+                    right: 0;
+                    bottom: 0;
+                    background-repeat: no-repeat;
+                    background-position: center;
+                    background-size: 25%;
+                    // Put the background image behind the content of this page, but in front of main.
+                    z-index: -1;
+                    animation: playlist-page-background 16s ease @page-injector-transition-speed infinite, playlist-page-background-slide 1s ease;
+                }
+            }
+        }
+
+        .playlist-now-playing-controls {
+            padding: @padding-column;
+            display: flex;
+            align-items: center;
+            flex-direction: column;
+            border-radius: @border-radius-large;
+            background-color: @color-1-darkest;
+            background-color: @color-1-darkest;
+            border-top: medium solid @color-1-light;
+            border-left: none;
+            border-right: none;
+            border-bottom: thin solid @color-black;
+            box-shadow: 0px 0px 5px @color-1-light inset;
+
+            .playlist-now-playing-controls-wrap {
+                display: flex;
+                flex: 1;
+                align-items: center;
+                flex-direction: row;
+                gap: @padding-column;
+
+                .playlist-now-playing-button {
+                    border-radius: 100%;
+                    border: medium solid @color-1;
+                    width: @now-playing-button-size;
+                    height: @now-playing-button-size;
+                    background-color: @color-1-darkest;
+                    min-height: 0px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    transition: border-color 0.2s ease;
+                    background-position: center;
+                    background-size: contain;
+                    background-repeat: no-repeat;
+
+                    &:hover:not(.disabled) {
+                        border: medium solid @color-1-near-white;
+                        cursor: pointer;
+                    }
+
+                    // TODO, do this on a "enter" key press?
+                    &:active:not(.disabled) {
+                        border: medium solid @color-1-light;
+                    }
+
+                    &.button-previous {
+                        transform: rotateZ(180deg);
+                        transition: opacity 0.2s ease-in;
+
+                        &.disabled {
+                            opacity: 0.3;
+                            filter: grayscale(1);
+                        }
+                    }
+                }
+            }
+
+            .playlist-now-playing-duration-bar {
+                height: @duration-bar-height;
+                width: calc(100% - (@padding-column * 2));
+                margin-top: @padding-column;
+                position: relative;
+                border-radius: @border-radius-large;
+                display: flex;
+                align-items: center;
+                transition: opacity 0.2s ease-in;
+                // background-image: linear-gradient(transparent 0px calc(@duration-bar-height / 3), @color-1, transparent calc(@duration-bar-height / 3 * 2));
+                // background-image: linear-gradient(#4b0000, #150303 4px 12px, #360606);
+                background-image: linear-gradient(transparent 4px, @color-1, transparent @duration-bar-height - 4px);
+
+                .playlist-now-playing-duration-bar-handle {
+                    border-radius: 100%;
+                    background-color: @color-1-darkest;
+                    width: @duration-bar-handle-size;
+                    height: @duration-bar-handle-size;
+                    position: absolute;
+                    left: 0%;
+                    // box-shadow: 0px 0px 3px @color-1 inset;
+                    // border-top: thin solid @color-1-light;
+                    // border-bottom: thin solid @color-1-darkest;
+                    box-shadow: 0px 0px 6px @color-1-light inset;
+                    border-top: thin solid @color-1-near-white;
+                    border-bottom: thin solid @color-1-darkest;
+                    transition: border-color 0.1s ease;
+                }
+
+                &:hover {
+                    cursor: pointer;
+                    background-image: linear-gradient(transparent 4px, @color-1-light, transparent @duration-bar-height - 4px);
+
+                    // .playlist-now-playing-duration-bar-handle {
+                    //     background-color: @color-1-light;
+                    //     border-top: thin solid @color-1-near-white;
+                    // }
+                }
+
+                &.disabled {
+                    // Don't need to prevent clicks or anything special. Code handles that.
+                    // I'm just hiding these controls since they have no use without audio playing.
+                    opacity: 0;
+                    // opacity: 0.3;
+                    // filter: grayscale(1);
+
+                    .playlist-now-playing-duration-bar-handle {
+                        left: -@duration-bar-handle-size / 2;
+                    }
+
+                    &:hover {
+                        cursor: default;
+                    }
+                }
+            }
+        }
+    }
+}
+
+@media screen and (max-width: @screen-width-mobile) {
+    .playlist-page {
+        .playlist-page-content {
+            .playlist-page-content-wrap {
+                flex-direction: column;
+
+                .playlist-now-playing-wrap {
+                    height: 250px;
+                    flex: none;
+
+                    .playlist-page-background {
+                        background-size: 75%;
+                    }
+                }
+            }
+        }
+    }
+}
+
+@keyframes playlist-page-background {
+    0% {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 0.85;
+        transform: scale(0.94);
+    }      
+    
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes playlist-page-background-slide {
+    0% {
+        translate: -60px 40px;
+    }
+
+    100% {
+        translate: 0px 0px;
+    }
+}

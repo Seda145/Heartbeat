@@ -1,0 +1,16 @@
+/* Color Branding */
+/* Media rules */
+.background-lighting {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  right: 0;
+  z-index: -1;
+  /* Note that values are controlled in js, base colors and opacity should be synced. */
+  opacity: 0;
+  transition: opacity 2s ease 0.5s;
+}
+body.disable-scroll .background-lighting {
+  margin-right: 15px;
+}

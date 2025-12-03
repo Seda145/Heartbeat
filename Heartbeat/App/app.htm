@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="utf-8" />
+		<meta http-equiv="x-ua-compatible" content="ie=edge" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	</head>
+
+	<!-- Setting black body background here prevents white flicker on load. Also affects the scroll-bar color in firefox. -->
+	<body style="background-color:black;">
+		<div data-component="app"></div>
+
+		<!-- 
+		-- 1. Inclusion: ordered.
+		-- 2. My .less > .css converter can't exclude the -var.less files from conversion. -var.css are junk files (not required).
+		-->
+
+		<!-- -->
+		<!-- Load globally used independend utilities. -->
+		<!-- -->
+
+		<script src="./components/math-utils.js"></script>
+
+		<script src="./components/path-utils.js"></script>
+		
+		<script src="./components/ui-utils.js"></script>
+
+		<!-- -->
+		<!-- Define app early. Don't start it. -->
+		<!-- -->
+
+		<link rel="stylesheet" href="./components/app.css"> 
+		<script src="./components/app.js"></script>
+		<script>
+			const app = new App();
+		</script>
+
+		<!-- -->
+		<!-- Early load components. -->
+		<!-- -->
+
+		<script src="./components/config-data.js"></script>
+
+		<script src="./components/userdata-porter.js"></script>
+
+		<link rel="stylesheet" href="./components/fieldset.css">
+		<script src="./components/fieldset.js"></script>
+		
+		<link rel="stylesheet" href="./components/setting.css">
+		
+		<script src="./components/setting-check.js"></script>
+		
+		<script src="./components/setting-range.js"></script>
+		
+		<script src="./components/setting-select.js"></script>
+
+		<script src="./components/navigation.js"></script>
+
+		<script src="./components/audio-input-controller.js"></script>
+
+		<script src="./components/audio-track.js"></script>
+
+		<script src="./components/audio-controller.js"></script>
+
+		<link rel="stylesheet" href="./components/content-separator.css"> 
+		<script src="./components/content-separator.js"></script>
+
+		<link rel="stylesheet" href="./components/background-lighting.css">
+		<script src="./components/background-lighting.js"></script>
+		
+		<script src="./components/background-lighting-audio-controlled.js"></script>
+
+		<link rel="stylesheet" href="./components/oscilloscope.css">
+		<script src="./components/oscilloscope.js"></script>
+
+		<!-- -->
+		<!-- Load injectable pages -->
+		<!-- -->
+
+		<script src="./components/help-item-link.js"></script>
+
+		<link rel="stylesheet" href="./components/help-item.css"> 
+		<script src="./components/help-item.js"></script>
+
+		<link rel="stylesheet" href="./components/help-page.css">
+		<script src="./components/help-page.js"></script>
+
+		<link rel="stylesheet" href="./components/config-page.css">
+		<script src="./components/config-page.js"></script>
+
+		<link rel="stylesheet" href="./components/load-userdata-page.css">
+		<script src="./components/load-userdata-page.js"></script>
+
+		<link rel="stylesheet" href="./components/playlist-item.css">
+		<script src="./components/playlist-item.js"></script>
+
+		<link rel="stylesheet" href="./components/playlist-items-wrap.css">
+		<script src="./components/playlist-items-wrap.js"></script>
+
+		<link rel="stylesheet" href="./components/playlist-page.css">
+		<script src="./components/playlist-page.js"></script>
+
+		<!-- -->
+		<!-- Load page injector. -->
+		<!-- -->
+
+		<link rel="stylesheet" href="./components/page-injector.css"> 
+		<script src="./components/page-injector.js"></script>
+
+		<!-- -->
+		<!-- Late load components. -->
+		<!-- -->
+
+		<script src="./components/nav-item.js"></script>
+
+		<link rel="stylesheet" href="./components/header.css"> 
+		<script src="./components/header.js"></script>
+
+		<link rel="stylesheet" href="./components/footer.css"> 
+		<script src="./components/footer.js"></script>
+
+		<!-- -->
+		<!-- Start app. -->
+		<!-- -->
+
+		<script>
+			app.create(document);
+		</script>
+	</body>
+</html>

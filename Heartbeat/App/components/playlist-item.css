@@ -1,0 +1,33 @@
+/* Color Branding */
+/* Media rules */
+.playlist-item {
+  background: #25010c;
+  padding: 10px 15px;
+  border-radius: 10px;
+  border: thin solid transparent;
+  opacity: 0.2;
+  transition: border-color 0.2s ease-in, opacity 0.2s ease-in;
+}
+.playlist-item p {
+  margin: 0;
+  text-shadow: 1px 1px 2px #000;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.playlist-item[data-index_to_cur_mult="0"] {
+  opacity: 1;
+  border: thin solid #4b0019;
+  box-shadow: 0px 0px 5px #4b0019 inset;
+}
+.playlist-item[data-index_to_cur_mult="1"] {
+  opacity: 0.7;
+}
+.playlist-item[data-index_to_cur_mult="2"] {
+  opacity: 0.5;
+}
+.playlist-item[data-index_to_cur_mult="3"] {
+  opacity: 0.35;
+}
+.playlist-item[data-index_to_cur_mult="4"] {
+  opacity: 0.2;
+}

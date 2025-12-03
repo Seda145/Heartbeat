@@ -1,0 +1,9 @@
+/* Color Branding */
+/* Media rules */
+.config-page {
+  margin-bottom: 90px;
+}
+.config-page .oscilloscope-wrap {
+  width: calc(1680px / 2);
+  max-width: 100%;
+}

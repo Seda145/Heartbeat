@@ -1,0 +1,100 @@
+@import 'var.less';
+
+
+
+.setting {
+    display: flex;
+    flex-direction: row;
+    gap: @padding-one-third;
+    margin-bottom: @padding-column;
+    user-select: none;
+    align-items: center;
+    
+    span {
+        min-height: @input-min-height-default;
+        flex: 1;
+    }
+
+    &.setting-check {
+        input[type="checkbox"] {
+            margin-left: auto;
+            min-height: auto;
+        }
+
+        &:hover {
+            cursor: pointer;
+        }
+    }
+
+    &.setting-range {
+        .setting-range-input-side {
+            width: 200px;
+            display: flex;
+            flex-direction: row;
+            gap: 5px;
+
+            .setting-range-val-text {
+                text-align: left;
+                // Hardcoded to current content and font size.
+                min-width: 35px;
+            }
+
+            input[type="range"] {
+                width: 100%;
+                margin-right: 0;
+                // At least on chrome there is 'added' whitespace on top and bottom that isn't registered margin or padding
+                // , compared to select and input[type="checkbox"]. I'm just reducing margin here.
+                // In any case the gap on the parent would add enough space if a browser doesn't add in space on this element.
+                margin-top: -5px;
+                margin-bottom: -5px;
+    
+                &:hover {
+                    cursor: grab;
+                }
+            }
+        }
+    }
+
+    &.setting-select {
+        select {
+            width: 200px;
+
+            &:hover {
+                cursor: pointer;
+            }
+        }
+    }
+
+    &:hover {
+        cursor: help;
+    }
+}
+
+@media screen and (max-width: @screen-width-s) {
+    .setting {
+        flex-direction: column;
+        align-items: start;
+
+        &.setting-check {
+            input[type="checkbox"] {
+                margin-left: 0px;
+            }
+        }
+
+        &.setting-range {
+            .setting-range-input-side {
+                width: 100%;
+                
+                input[type="range"] {
+                    width: 100%;
+                }
+            }
+        }
+    
+        &.setting-select {
+            select {
+                width: 100%;
+            }
+        }
+    }
+}

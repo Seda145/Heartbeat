@@ -1,0 +1,67 @@
+/* Color Branding */
+/* Media rules */
+.setting {
+  display: flex;
+  flex-direction: row;
+  gap: 5px;
+  margin-bottom: 15px;
+  user-select: none;
+  align-items: center;
+}
+.setting span {
+  min-height: 30px;
+  flex: 1;
+}
+.setting.setting-check input[type="checkbox"] {
+  margin-left: auto;
+  min-height: auto;
+}
+.setting.setting-check:hover {
+  cursor: pointer;
+}
+.setting.setting-range .setting-range-input-side {
+  width: 200px;
+  display: flex;
+  flex-direction: row;
+  gap: 5px;
+}
+.setting.setting-range .setting-range-input-side .setting-range-val-text {
+  text-align: left;
+  min-width: 35px;
+}
+.setting.setting-range .setting-range-input-side input[type="range"] {
+  width: 100%;
+  margin-right: 0;
+  margin-top: -5px;
+  margin-bottom: -5px;
+}
+.setting.setting-range .setting-range-input-side input[type="range"]:hover {
+  cursor: grab;
+}
+.setting.setting-select select {
+  width: 200px;
+}
+.setting.setting-select select:hover {
+  cursor: pointer;
+}
+.setting:hover {
+  cursor: help;
+}
+@media screen and (max-width: 500px) {
+  .setting {
+    flex-direction: column;
+    align-items: start;
+  }
+  .setting.setting-check input[type="checkbox"] {
+    margin-left: 0px;
+  }
+  .setting.setting-range .setting-range-input-side {
+    width: 100%;
+  }
+  .setting.setting-range .setting-range-input-side input[type="range"] {
+    width: 100%;
+  }
+  .setting.setting-select select {
+    width: 100%;
+  }
+}

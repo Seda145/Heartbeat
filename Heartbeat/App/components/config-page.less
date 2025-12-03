@@ -1,0 +1,14 @@
+@import 'var.less';
+
+
+.config-page {
+    // I need this page to be a bit longer (as long as there is no more content).
+    // This makes the top header align with headers on the help / story list page when scrolling down to main.
+    // Currently this is the exact value that also the footer is on screen without having to scroll further down.
+    margin-bottom: @padding-column * 6;
+
+    .oscilloscope-wrap {
+        width: calc(@width-max-page-main / 2);
+        max-width: 100%;
+    }
+}

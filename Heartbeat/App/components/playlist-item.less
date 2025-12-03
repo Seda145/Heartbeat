@@ -1,0 +1,41 @@
+@import 'var.less';
+
+
+
+.playlist-item {
+    background: @color-1-dark;
+    padding: @padding-two-third @padding-column;
+    border-radius: @border-radius-large;
+    border: thin solid transparent;
+    opacity: 0.2;
+    transition: border-color 0.2s ease-in, opacity 0.2s ease-in;
+
+    p {
+        margin: 0;
+        text-shadow: 1px 1px 2px @color-black;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    &[data-index_to_cur_mult="0"] {
+        opacity: 1;
+        border: thin solid @color-1;
+        box-shadow: 0px 0px 5px @color-1 inset;
+    }
+
+    &[data-index_to_cur_mult="1"] {
+        opacity: 0.7;
+    }
+
+    &[data-index_to_cur_mult="2"] {
+        opacity: 0.5;
+    }
+
+    &[data-index_to_cur_mult="3"] {
+        opacity: 0.35;
+    }
+
+    &[data-index_to_cur_mult="4"] {
+        opacity: 0.2;
+    }
+}

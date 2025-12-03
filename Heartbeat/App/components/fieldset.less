@@ -1,0 +1,26 @@
+@import 'var.less';
+
+
+
+fieldset {
+    // Hardcoded to current content and font size.
+    width: 450px;
+    max-width: 100%;
+    border-left: none;
+    border-right: none;
+    border-bottom: none;
+    border-top: thin solid @color-1-near-white;
+    margin-top: @padding-column * 4;
+    margin-bottom: @padding-column * 4;
+
+    legend {
+        padding-left: @padding-one-third;
+        padding-right: @padding-one-third;
+        font-weight: bold;
+        user-select: none;
+    }
+
+    .fieldset-help {
+        margin-bottom: @padding-column * 3;
+    }
+}
