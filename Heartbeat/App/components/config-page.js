@@ -72,6 +72,9 @@ class ConfigPage {
         this.element.remove();
 		this.element = null;
 
+        this.eContentWrap = null;
+        this.eButtonRecalibrateInputVolume = null;
+
         // console.log("Prepared removal of self");
     }
 

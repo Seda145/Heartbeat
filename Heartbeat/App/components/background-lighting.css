@@ -11,6 +11,3 @@
   opacity: 0;
   transition: opacity 2s ease 0.5s;
 }
-body.disable-scroll .background-lighting {
-  margin-right: 15px;
-}

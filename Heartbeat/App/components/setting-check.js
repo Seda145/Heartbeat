@@ -38,6 +38,9 @@ class SettingCheck {
         this.element.remove();
 		this.element = null;
 
+        this.eName = null;
+        this.eInput = null;
+
         // console.log("Prepared removal of self");
     }
 

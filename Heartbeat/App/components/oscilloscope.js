@@ -34,6 +34,9 @@ class Oscilloscope {
 		this.element.remove();
 		this.element = null;
 
+		this.eCanvas = null;
+		this.canvasCtx = null;
+
 		// console.log("Prepared removal of self");
 	}
 

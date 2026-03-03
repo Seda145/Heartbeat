@@ -28,6 +28,8 @@ class AudioTrack {
     }
 
     prepareRemoval() {
+		window.clearInterval(this.fadeIntervalHandle);
+		
         this.stopAudioDirectly();
 
         this.element.remove();

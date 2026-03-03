@@ -89,6 +89,14 @@ class PlaylistPage {
         this.element.remove();
 		this.element = null;
 
+        this.eBackground = null;
+        this.eNowPlayingControls = null;
+        this.eButtonPrevious = null;
+        this.eButtonNext = null;
+        this.eButtonPlayMode = null;
+        this.eDurationBar = null;
+        this.eDurationBarHandle = null;
+
         // console.log("Prepared removal of self");
     }
 

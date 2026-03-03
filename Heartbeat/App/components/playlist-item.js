@@ -21,6 +21,8 @@ class PlaylistItem {
         this.element.remove();
 		this.element = null;
         
+        this.eItemTitleP = null;
+        
         // console.log("Prepared removal of self");
     }
 

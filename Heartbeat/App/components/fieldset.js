@@ -23,6 +23,9 @@ class Fieldset {
     prepareRemoval() {
         this.element.remove();
 		this.element = null;
+
+        this.eLegend = null;
+        this.eFieldsetHelp = null;
         
         // console.log("Prepared removal of self");
     }

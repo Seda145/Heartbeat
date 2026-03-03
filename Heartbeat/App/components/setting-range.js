@@ -45,6 +45,10 @@ class SettingRange {
         this.element.remove();
 		this.element = null;
 
+        this.eName = null;
+        this.eInput = null;
+        this.eValText = null;
+
         // console.log("Prepared removal of self");
     }
 
