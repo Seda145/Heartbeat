@@ -1,4 +1,5 @@
-############ MEDIA: Banner_Heartbeat.png
+<img width="1000" height="300" alt="Banner_Heartbeat" src="https://github.com/user-attachments/assets/96360d2a-89bb-4610-a849-bbd7f1cfb6b5" />
+
 
 # Readme
 
@@ -61,10 +62,13 @@ You can visit the detailed help page from within my app at any time.
 ---
 
 
-############ MEDIA: Preview_Heartbeat_App_Home.jpg
+<img width="1920" height="944" alt="Preview_Heartbeat_App_Home" src="https://github.com/user-attachments/assets/63e8059f-be36-4346-9804-6f4b9eccb182" />
 
-############ MEDIA: Preview_Heartbeat_App_Playlist.jpg
 
-############ MEDIA: Preview_Heartbeat_App_Settings.jpg
+<img width="1920" height="944" alt="Preview_Heartbeat_App_Playlist" src="https://github.com/user-attachments/assets/391cd7d0-ca6f-4024-8065-4bc710d0c391" />
 
-############ MEDIA: Preview_Heartbeat_App_Help.jpg
+
+<img width="1920" height="944" alt="Preview_Heartbeat_App_Settings" src="https://github.com/user-attachments/assets/8743df16-c515-409e-8aea-8c9a748b7564" />
+
+
+<img width="1920" height="944" alt="Preview_Heartbeat_App_Help" src="https://github.com/user-attachments/assets/9bc3bb7f-db43-44b9-9144-79f2d035e982" />
